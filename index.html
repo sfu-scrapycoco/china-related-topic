@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>China Expo Guide — Discover China's Leading Trade Shows</title>
+  <meta name="description" content="A curated directory of the major exhibitions and trade fairs in mainland China. Search by industry, city or month and plan your next business trip.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='24' fill='%23D4293D'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EW4%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="China Expo Guide home">
+        <svg class="logo-mark" viewBox="0 0 120 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M92.2593 3.05176e-05H27.7407C12.4199 3.05176e-05 0 12.312 0 27.4996V27.5004C0 42.688 12.4199 55 27.7407 55H92.2593C107.58 55 120 42.688 120 27.5004V27.4996C120 12.312 107.58 3.05176e-05 92.2593 3.05176e-05Z" fill="#D4293D"/><path d="M65.2401 18.3031H58.399V31.1208H51.1918C50.4689 31.1208 49.8613 30.8705 49.3563 30.3628C48.8496 29.8629 48.5987 29.2519 48.5987 28.5338V18.3031H41.6542L41.6653 29.1103C41.6787 29.816 41.7789 30.4848 41.9549 31.1208H34.4352C33.7123 31.1208 33.1055 30.8705 32.5988 30.3628C32.0922 29.8629 31.8413 29.2519 31.8413 28.5338V18.3234H24.9023L24.9094 29.1096C24.9473 31.2061 25.7002 32.9983 27.179 34.4807C28.7123 35.9991 30.5629 36.7595 32.7385 36.7595L63.5608 36.7579C64.4873 36.7579 65.2377 36.0132 65.2377 35.0956V18.3031H65.2401Z" fill="white"/><path d="M86.816 23.9434V31.1192L79.7879 31.1208C79.065 31.1208 78.4566 30.8705 77.9515 30.3612C77.4457 29.8629 77.194 29.2512 77.194 28.5322V18.3031H70.2495L70.2613 29.1103C70.3008 31.2069 71.0529 32.9991 72.5333 34.4815C74.0658 35.9999 75.9163 36.7603 78.0904 36.7603L86.8152 36.7838V42.2637L93.6341 42.2871V23.9441H86.8152L86.816 23.9434Z" fill="white"/></svg>
+        <span class="logo-text">China<span>Expo</span>Guide</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#industries">Industries</a>
+        <a href="#cities">Cities</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="headerSearch" aria-label="Search exhibitions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a class="pill-btn pill-btn-outline header-cta" href="#submit">List your fair <span class="arrow">↗</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Your gateway to China's trade shows</span>
+        <h1>Find the right fair.<br><span class="accent">Grow your business.</span></h1>
+        <p class="hero-lead">A curated directory of mainland China's leading exhibitions from December 2026 through December 2027. Search by industry, city or month — and plan your next business trip with confidence.</p>
+
+        <form class="hero-search" id="heroSearchForm" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="heroSearchInput" placeholder="Try “Canton Fair”, “Shanghai” or “medical”" aria-label="Search exhibitions">
+          <button type="submit" class="pill-btn pill-btn-solid">Search fairs <span class="arrow">→</span></button>
+        </form>
+
+        <div class="quick-tags">
+          <span>Popular:</span>
+          <button class="tag" data-tag="Canton Fair">Canton Fair</button>
+          <button class="tag" data-tag="CIIE">CIIE</button>
+          <button class="tag" data-tag="Shanghai">Shanghai</button>
+          <button class="tag" data-tag="automotive">Automotive</button>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>34</strong><span>Curated fairs</span></div>
+          <div><strong>13</strong><span>Host cities</span></div>
+          <div><strong>12</strong><span>Industries</span></div>
+          <div><strong>13</strong><span>Months covered</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gPanelA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff6b3d"/><stop offset="0.55" stop-color="#f44"/><stop offset="1" stop-color="#7b2ff7"/>
+            </linearGradient>
+            <linearGradient id="gPanelB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd9c2"/><stop offset="0.5" stop-color="#ffb59b"/><stop offset="1" stop-color="#c9b6ff"/>
+            </linearGradient>
+            <linearGradient id="gPanelC" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="1" stop-color="#e9dcff" stop-opacity="0.75"/>
+            </linearGradient>
+            <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9d6bff"/><stop offset="1" stop-color="#3b1a6b"/>
+            </linearGradient>
+            <linearGradient id="gLeaf2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffb08a"/><stop offset="1" stop-color="#e94f5a"/>
+            </linearGradient>
+            <radialGradient id="gGlow"><stop offset="0" stop-color="#f44" stop-opacity="0.35"/><stop offset="1" stop-color="#f44" stop-opacity="0"/></radialGradient>
+            <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+            <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#6b3b2a" flood-opacity="0.18"/></filter>
+          </defs>
+
+          <ellipse cx="285" cy="404" rx="205" ry="34" fill="url(#gGlow)" filter="url(#softBlur)"/>
+          <ellipse cx="285" cy="410" rx="170" ry="14" fill="#c8533f" opacity="0.18" filter="url(#softBlur)"/>
+
+          <!-- organic foliage -->
+          <g opacity="0.95">
+            <path d="M180 366 C140 330 142 286 168 262 C176 296 194 316 214 330 C196 342 186 354 180 366Z" fill="url(#gLeaf)"/>
+            <path d="M196 372 C176 340 186 304 214 288 C210 320 224 344 244 356 C224 362 208 368 196 372Z" fill="url(#gLeaf)" opacity="0.78"/>
+            <path d="M356 368 C390 338 392 300 372 276 C362 308 344 328 324 340 C342 352 350 360 356 368Z" fill="url(#gLeaf2)" opacity="0.85"/>
+            <path d="M338 372 C360 344 352 308 326 294 C330 326 316 348 298 358 C316 364 330 368 338 372Z" fill="url(#gLeaf2)" opacity="0.7"/>
+            <ellipse cx="236" cy="376" rx="52" ry="20" fill="#c9b6ff" opacity="0.75"/>
+            <ellipse cx="318" cy="378" rx="46" ry="17" fill="#ffc9b0" opacity="0.8"/>
+            <ellipse cx="278" cy="382" rx="38" ry="14" fill="#f3e3ff" opacity="0.9"/>
+          </g>
+
+          <!-- glass panels -->
+          <g filter="url(#shadow)">
+            <path d="M232 96 L392 74 L414 310 L252 332 Z" fill="url(#gPanelA)" opacity="0.92"/>
+            <path d="M270 118 L438 104 L458 338 L290 354 Z" fill="url(#gPanelB)" opacity="0.72"/>
+            <path d="M286 140 L420 128 L436 326 L302 340 Z" fill="url(#gPanelC)" opacity="0.86"/>
+          </g>
+          <path d="M232 96 L392 74 L398 118 L238 140 Z" fill="#ffffff" opacity="0.14"/>
+          <path d="M290 354 L458 338 L456 352 L292 368 Z" fill="#5b2a7a" opacity="0.12"/>
+
+          <!-- floating UI chips -->
+          <g filter="url(#shadow)">
+            <rect x="120" y="196" width="118" height="52" rx="12" fill="#ffffff" opacity="0.96"/>
+            <circle cx="143" cy="222" r="10" fill="#f44"/>
+            <path d="M138 222h10M143 217v10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+            <rect x="161" y="213" width="58" height="5" rx="2.5" fill="#d8d0c5"/>
+            <rect x="161" y="225" width="38" height="4" rx="2" fill="#e8e2da"/>
+          </g>
+          <g filter="url(#shadow)">
+            <rect x="374" y="236" width="132" height="56" rx="12" fill="#ffffff" opacity="0.96"/>
+            <rect x="390" y="252" width="42" height="5" rx="2.5" fill="#f44"/>
+            <rect x="390" y="266" width="76" height="5" rx="2.5" fill="#d8d0c5"/>
+            <circle cx="486" cy="264" r="11" fill="#d4ff00"/>
+            <path d="m482 264 3 3 5-6" stroke="#1f1f1f" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g filter="url(#shadow)">
+            <rect x="196" y="58" width="96" height="40" rx="20" fill="#161c45"/>
+            <circle cx="216" cy="78" r="7" fill="#d4ff00"/>
+            <rect x="230" y="75" width="46" height="5" rx="2.5" fill="#ffffff" opacity="0.85"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED / CALENDAR ============ -->
+  <section class="section featured-section" id="calendar">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Next on the calendar</span>
+          <h2>Plan around the<br>big dates.</h2>
+        </div>
+        <p class="section-intro">These are the heavyweight fairs that set the rhythm of China's business year. Open any card for dates, venue and official links.</p>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES ============ -->
+  <section class="section industries-section" id="industries">
+    <div class="container">
+      <div class="section-head centered-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Explore by industry</span>
+        <h2>Whatever you make, there's a fair for it.</h2>
+        <p>Pick a sector to narrow the directory in one click.</p>
+      </div>
+      <div class="industry-grid" id="industryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ DIRECTORY ============ -->
+  <section class="section directory-section" id="discover">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> The full directory</span>
+          <h2>Find your fair.</h2>
+        </div>
+        <p class="section-intro">Search the full list, filter by city, industry or month, and save the ones you want to revisit.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="Search fairs, cities, keywords…" aria-label="Search the directory">
+        </div>
+        <select id="categoryFilter" aria-label="Filter by industry"><option value="All">All industries</option></select>
+        <select id="cityFilter" aria-label="Filter by city"><option value="All">All cities</option></select>
+        <select id="monthFilter" aria-label="Filter by month"><option value="All">Any month</option></select>
+        <select id="sortFilter" aria-label="Sort results">
+          <option value="date">Soonest first</option>
+          <option value="name">Name A–Z</option>
+          <option value="city">City A–Z</option>
+        </select>
+        <button class="saved-toggle" id="savedToggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.4c0 5.8-8.5 11.3-8.5 11.3Z"/></svg>
+          Saved <span id="savedCount">0</span>
+        </button>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultCount">Showing 9 of 34 exhibitions</span>
+        <button class="clear-btn" id="clearFilters" hidden>Clear all filters ×</button>
+      </div>
+
+      <div class="expo-grid" id="expoGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>No fairs found</h3>
+        <p>Try a different keyword or clear your filters.</p>
+        <button class="pill-btn pill-btn-outline" id="emptyClear">Clear filters</button>
+      </div>
+      <div class="load-more-wrap">
+        <button class="pill-btn pill-btn-outline load-more" id="loadMore">Show more exhibitions <span class="arrow">↓</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CITIES ============ -->
+  <section class="section cities-section" id="cities">
+    <div class="container">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Where it happens</span>
+          <h2>Four hubs.<br>Endless supply.</h2>
+        </div>
+        <p class="section-intro">China's trade show map is anchored by Guangzhou, Shanghai, Beijing and Shenzhen — with a growing set of specialist hubs beyond them.</p>
+      </div>
+      <div class="city-grid">
+        <button class="city-card" data-city="Guangzhou"><span class="city-no">01</span><h3>Guangzhou</h3><p>Canton Fair · CIFF · Sino-Pack</p><span class="city-link">Explore fairs ↗</span></button>
+        <button class="city-card" data-city="Shanghai"><span class="city-no">02</span><h3>Shanghai</h3><p>CIIE · CIIF · SEMICON · Auto Shanghai</p><span class="city-link">Explore fairs ↗</span></button>
+        <button class="city-card" data-city="Beijing"><span class="city-no">03</span><h3>Beijing</h3><p>CIFTIS · CISCE · CIMT</p><span class="city-link">Explore fairs ↗</span></button>
+        <button class="city-card" data-city="Shenzhen"><span class="city-no">04</span><h3>Shenzhen</h3><p>CHTF · CHINAPLAS · CHTF</p><span class="city-link">Explore fairs ↗</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section steps-section" id="about">
+    <div class="container">
+      <div class="section-head centered-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Made for busy buyers</span>
+        <h2>From shortlist to boarding pass.</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step"><span class="step-num">01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Search across industries, cities and months to build a shortlist that fits your product and calendar.</p></div>
+        <div class="step"><span class="step-num">02</span><div class="step-icon">◇</div><h3>Compare</h3><p>Open any fair for its venue, timing and official site. Save the ones that make the cut.</p></div>
+        <div class="step"><span class="step-num">03</span><div class="step-icon">↗</div><h3>Go</h3><p>Add the dates to your calendar, pre-register on the organiser's site and book your trip early.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section" id="submit">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-copy">
+          <h2>Never miss the fair that matters.</h2>
+          <p>A short monthly note with new listings, date changes and the fairs worth planning around. No noise.</p>
+        </div>
+        <form class="cta-form" id="newsletterForm">
+          <input type="email" placeholder="Your work email" aria-label="Your work email" required>
+          <button type="submit" class="pill-btn pill-btn-dark">Keep me posted <span class="arrow">→</span></button>
+          <span class="form-note" id="formNote">By subscribing you agree to receive occasional emails. Unsubscribe anytime.</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top"><svg class="logo-mark" viewBox="0 0 120 55" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M92.2593 3.05176e-05H27.7407C12.4199 3.05176e-05 0 12.312 0 27.4996V27.5004C0 42.688 12.4199 55 27.7407 55H92.2593C107.58 55 120 42.688 120 27.5004V27.4996C120 12.312 107.58 3.05176e-05 92.2593 3.05176e-05Z" fill="#D4293D"/><path d="M65.2401 18.3031H58.399V31.1208H51.1918C50.4689 31.1208 49.8613 30.8705 49.3563 30.3628C48.8496 29.8629 48.5987 29.2519 48.5987 28.5338V18.3031H41.6542L41.6653 29.1103C41.6787 29.816 41.7789 30.4848 41.9549 31.1208H34.4352C33.7123 31.1208 33.1055 30.8705 32.5988 30.3628C32.0922 29.8629 31.8413 29.2519 31.8413 28.5338V18.3234H24.9023L24.9094 29.1096C24.9473 31.2061 25.7002 32.9983 27.179 34.4807C28.7123 35.9991 30.5629 36.7595 32.7385 36.7595L63.5608 36.7579C64.4873 36.7579 65.2377 36.0132 65.2377 35.0956V18.3031H65.2401Z" fill="white"/><path d="M86.816 23.9434V31.1192L79.7879 31.1208C79.065 31.1208 78.4566 30.8705 77.9515 30.3612C77.4457 29.8629 77.194 29.2512 77.194 28.5322V18.3031H70.2495L70.2613 29.1103C70.3008 31.2069 71.0529 32.9991 72.5333 34.4815C74.0658 35.9999 75.9163 36.7603 78.0904 36.7603L86.8152 36.7838V42.2637L93.6341 42.2871V23.9441H86.8152L86.816 23.9434Z" fill="white"/></svg><span class="logo-text">China<span>Expo</span>Guide</span></a>
+        <p>An independent directory of China's major exhibitions, built for international buyers and sellers.</p>
+      </div>
+      <div><h4>Explore</h4><a href="#discover">All exhibitions</a><a href="#calendar">Calendar highlights</a><a href="#industries">Industries</a><a href="#cities">Cities</a></div>
+      <div><h4>Top fairs</h4><a href="#" data-footer-tag="Canton Fair">Canton Fair</a><a href="#" data-footer-tag="CIIE">China Import Expo</a><a href="#" data-footer-tag="CHINAPLAS">CHINAPLAS</a><a href="#" data-footer-tag="Auto Shanghai">Auto Shanghai</a></div>
+      <div><h4>Good to know</h4><a href="#about">How it works</a><a href="#submit">Submit a fair</a><a href="#top">Back to top ↑</a></div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2027 China Expo Guide. Dates and details are indicative — always confirm with the official organiser before booking travel.</p>
+      <p>Made for people who do business in China.</p>
+    </div>
+  </footer>
+
+  <!-- ============ DETAIL MODAL ============ -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close details">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
