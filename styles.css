@@ -367,11 +367,25 @@ img, svg { display: block; }
 
 /* ---------- steps ---------- */
 .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.step { position: relative; padding: 32px 28px; background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.step {
+  position: relative; display: block; padding: 32px 28px 28px;
+  background: var(--paper); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  color: var(--ink); text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.step:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--coral); }
 .step-num { position: absolute; top: 24px; right: 28px; font-family: var(--font-display); font-size: 12px; font-weight: 800; color: #b3a89b; }
 .step-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--coral); color: #fff; font-size: 23px; font-weight: 700; margin-bottom: 24px; }
 .step h3 { font-size: 22px; margin-bottom: 10px; }
-.step p { margin: 0; font-size: 13px; color: var(--muted); }
+.step p { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+.step-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border); border-radius: 100px;
+  padding: 9px 15px; font-family: var(--font-display); font-size: 12px; font-weight: 800;
+  color: var(--ink); transition: all .2s ease;
+}
+.step:hover .step-cta { border-color: var(--coral); color: var(--coral); }
+.step-cta .arrow { font-size: 15px; line-height: 0; }
 
 /* ---------- newsletter form section ---------- */
 .form-section { background: var(--cream-2); border-top: 1px solid var(--border-soft); }
@@ -389,27 +403,44 @@ img, svg { display: block; }
 .form-points li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--lime); font-weight: 800; }
 .form-panel { background: var(--paper); border-radius: 14px; padding: 28px 30px; box-shadow: 0 20px 50px rgba(0,0,0,.18); }
 .hubspot-form-slot { min-height: 60px; }
-.hubspot-form-slot .hbspt-form form { margin: 0; }
-.hubspot-form-slot .hbspt-form .hs-form-field label { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--ink); }
-.hubspot-form-slot .hbspt-form input,
-.hubspot-form-slot .hbspt-form select,
-.hubspot-form-slot .hbspt-form textarea {
+.w4-hubspot-form { margin: 0; display: grid; gap: 14px; }
+.w4-hubspot-form .hs-form-field { width: 100%; }
+.w4-hubspot-form .hs-form-field > label {
+  display: block; margin-bottom: 6px;
+  font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--ink);
+}
+.w4-hubspot-form .hs-form-required { color: var(--coral); margin-left: 2px; }
+.w4-hubspot-form .hs-input,
+.w4-hubspot-form input[type="text"],
+.w4-hubspot-form input[type="email"],
+.w4-hubspot-form textarea {
   width: 100%; border: 1px solid var(--border); border-radius: 10px;
   padding: 11px 14px; font-family: var(--font-body); font-size: 14px; color: var(--ink);
-  background: var(--cream-2);
+  background: var(--cream-2); outline: 0; transition: border-color .2s ease;
 }
-.hubspot-form-slot .hbspt-form input:focus,
-.hubspot-form-slot .hbspt-form select:focus,
-.hubspot-form-slot .hbspt-form textarea:focus { outline: 0; border-color: var(--coral); }
-.hubspot-form-slot .hbspt-form .hs-button,
-.hubspot-form-slot .hbspt-form input[type="submit"] {
+.w4-hubspot-form textarea { min-height: 92px; resize: vertical; }
+.w4-hubspot-form .hs-input:focus,
+.w4-hubspot-form input[type="text"]:focus,
+.w4-hubspot-form input[type="email"]:focus,
+.w4-hubspot-form textarea:focus { border-color: var(--coral); }
+.w4-hubspot-form .inputs-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.w4-hubspot-form .hs-form-booleancheckbox-display {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-family: var(--font-body); font-size: 12px; color: var(--dark); line-height: 1.5;
+}
+.w4-hubspot-form input[type="checkbox"] { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--coral); flex-shrink: 0; }
+.w4-hubspot-form .hs-richtext { font-family: var(--font-body); font-size: 11px; color: var(--muted); line-height: 1.5; }
+.w4-hubspot-form .hs-richtext a { color: var(--coral); text-decoration: underline; }
+.w4-hubspot-form .w4-submit,
+.w4-hubspot-form input[type="submit"] {
   width: 100%; border: 0; border-radius: 100px; padding: 13px 20px;
   background: var(--coral); color: #fff; font-family: var(--font-display); font-size: 13px; font-weight: 800;
   cursor: pointer; transition: background .2s ease;
 }
-.hubspot-form-slot .hbspt-form .hs-button:hover,
-.hubspot-form-slot .hbspt-form input[type="submit"]:hover { background: var(--coral-deep); }
-.hubspot-form-slot .hbspt-form .hs-error-msgs label { color: var(--coral-deep); font-size: 11px; }
+.w4-hubspot-form .w4-submit:hover,
+.w4-hubspot-form input[type="submit"]:hover { background: var(--coral-deep); }
+.w4-hubspot-form .hs-error-msgs label { color: var(--coral-deep); font-size: 11px; }
+.w4-hubspot-form .hs-submit .hs-button { width: 100%; }
 
 /* ---------- footer (w-4.ch style) ---------- */
 .site-footer { background: #0d263a; padding: 64px 32px; }
