@@ -250,6 +250,27 @@
     </div>
   </section>
 
+  <!-- ============ NEWSLETTER FORM ============ -->
+  <section class="section form-section" id="updates">
+    <div class="container">
+      <div class="form-card">
+        <div class="form-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Stay in the loop</span>
+          <h2>Never miss the fair that matters.</h2>
+          <p>A short note with new listings, date changes and the fairs worth planning around — straight to your inbox.</p>
+          <ul class="form-points">
+            <li>New and updated exhibitions</li>
+            <li>Date and venue changes</li>
+            <li>No noise, unsubscribe anytime</li>
+          </ul>
+        </div>
+        <div class="form-panel">
+          <div id="hubspotForm" class="hubspot-form-slot"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ FOOTER (styled after w-4.ch/en) ============ -->
   <footer class="site-footer">
     <div class="container">
@@ -322,6 +343,16 @@
 
   <!-- Kept for compatibility with cached app.js; no visible form. -->
   <form id="newsletterForm" hidden><input type="email"><span id="formNote"></span></form>
+
+  <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+  <script>
+    hbspt.forms.create({
+      portalId: "452691",
+      formId: "330dd84a-94d4-4c25-af70-c0a1c411e909",
+      region: "na1",
+      target: "#hubspotForm"
+    });
+  </script>
 
   <script src="app.js"></script>
 </body>
