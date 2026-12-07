@@ -33,4 +33,28 @@
       website: "https://www.cdce.cn/", tags: ["power", "energy", "grid", "electrical equipment"]
     }
   ].forEach(function (e) { if (!existing[e.id]) exhibitions.push(e); });
+
+  /* Make HubSpot's post-submit thank-you message readable on the white panel.
+     HubSpot renders its success text in a near-white colour; force dark ink. */
+  var css = [
+    '.hubspot-form-slot .hs-submit-success,',
+    '.hubspot-form-slot .hs-form-success,',
+    '.hubspot-form-slot .hbspt-form-success,',
+    '.hubspot-form-slot .hs-submit-success-message,',
+    '.hubspot-form-slot [class*="submit-success"],',
+    '.hubspot-form-slot [class*="form-success"] {',
+    '  color:#1f1f1f !important; font-family:"DM Sans",sans-serif !important;',
+    '  font-size:15px !important; font-weight:500 !important; line-height:1.6 !important;',
+    '  text-align:center !important; padding:18px 4px !important; background:transparent !important;',
+    '}',
+    '.hubspot-form-slot [class*="submit-success"] * ,',
+    '.hubspot-form-slot [class*="form-success"] * { color:#1f1f1f !important; }',
+    '.hubspot-form-slot [class*="success"] a { color:#f44 !important; text-decoration:underline !important; }'
+  ].join('\n');
+  try {
+    var st = document.createElement('style');
+    st.setAttribute('data-hs-success-fix', '1');
+    st.appendChild(document.createTextNode(css));
+    (document.head || document.body).appendChild(st);
+  } catch (e) {}
 })();
