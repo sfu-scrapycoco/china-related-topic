@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiss Centers China | The Swiss–China Gateway</title>
+  <meta name="description" content="Swiss Centers China helps Swiss SMEs enter, operate and grow in China. Market entry, customer service &amp; operations, and trade compliance &amp; logistics support since 2000.">
+
+  <!-- HUBSPOT NOTE: Optional web font. In HubSpot you can load Inter via Settings > Branding > Fonts, or keep this link in the Page Header HTML. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       SWISS CENTERS CHINA — HOMEPAGE REDESIGN
+       All styles are scoped under .sc-site so they can be pasted safely into a
+       HubSpot Content Hub "Custom HTML" module without colliding with the theme.
+
+       DESIGN TOKENS (map these to HubSpot Theme > Settings > Colors / Typography)
+       Brand red #DF1E26 and charcoal greys are inherited from swisscenters.org.
+       ========================================================================== */
+    .sc-site {
+      --sc-red:        #DF1E26;   /* Original brand red */
+      --sc-red-dark:   #B5161D;
+      --sc-ink:        #1E201E;   /* Original deep charcoal */
+      --sc-charcoal:   #444444;   /* Original body grey */
+      --sc-slate:      #6E7276;
+      --sc-mist:       #F5F5F3;
+      --sc-line:       #E4E4E1;
+      --sc-white:      #FFFFFF;
+      --sc-container:  1240px;
+      --sc-font:       "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+      font-family: var(--sc-font);
+      color: var(--sc-charcoal);
+      background: var(--sc-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    .sc-site *, .sc-site *::before, .sc-site *::after { box-sizing: border-box; }
+    .sc-site h1, .sc-site h2, .sc-site h3, .sc-site h4, .sc-site p, .sc-site ul { margin: 0; }
+    .sc-site ul { padding: 0; list-style: none; }
+    .sc-site a { color: inherit; text-decoration: none; }
+    .sc-site img { display: block; max-width: 100%; height: auto; }
+    .sc-site button { font-family: inherit; }
+    .sc-site .sc-wrap { width: 100%; max-width: var(--sc-container); margin: 0 auto; padding: 0 32px; }
+    .sc-site .sc-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--sc-red);
+    }
+    .sc-site .sc-eyebrow::before {
+      content: ""; width: 8px; height: 8px; background: var(--sc-red); flex: none;
+    }
+    .sc-site .sc-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 26px; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; border: 1px solid transparent; cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .sc-site .sc-btn-primary { background: var(--sc-red); color: var(--sc-white); }
+    .sc-site .sc-btn-primary:hover { background: var(--sc-red-dark); transform: translateY(-1px); }
+    .sc-site .sc-btn-ghost { background: transparent; color: var(--sc-ink); border-color: var(--sc-ink); }
+    .sc-site .sc-btn-ghost:hover { background: var(--sc-ink); color: var(--sc-white); }
+    .sc-site .sc-btn-light { background: var(--sc-white); color: var(--sc-red); }
+    .sc-site .sc-btn-light:hover { background: var(--sc-ink); color: var(--sc-white); }
+    .sc-site .sc-link-arrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 13px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+      color: var(--sc-ink); transition: color .2s ease, gap .2s ease;
+    }
+    .sc-site .sc-link-arrow:hover { color: var(--sc-red); gap: 14px; }
+    .sc-site .sc-link-arrow svg { width: 16px; height: 16px; flex: none; }
+
+    /* ---------- Utility bar ---------- */
+    .sc-site .sc-utility {
+      background: var(--sc-ink); color: #C9CACC;
+      font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .sc-site .sc-utility-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 36px; gap: 20px;
+    }
+    .sc-site .sc-utility-left { display: flex; align-items: center; gap: 12px; }
+    .sc-site .sc-utility-dot { width: 7px; height: 7px; background: var(--sc-red); flex: none; }
+    .sc-site .sc-utility-right { display: flex; align-items: center; gap: 24px; }
+    .sc-site .sc-utility a:hover { color: var(--sc-white); }
+
+    /* ---------- Header ---------- */
+    .sc-site .sc-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sc-line);
+    }
+    .sc-site .sc-header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 80px; gap: 24px;
+    }
+    .sc-site .sc-brand { display: inline-flex; align-items: center; gap: 13px; flex: none; }
+    .sc-site .sc-brand-mark { width: 38px; height: 38px; flex: none; }
+    .sc-site .sc-brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .sc-site .sc-brand-name {
+      font-size: 17px; font-weight: 800; letter-spacing: .08em; color: var(--sc-ink);
+    }
+    .sc-site .sc-brand-tag {
+      font-size: 9px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--sc-slate); margin-top: 5px;
+    }
+    .sc-site .sc-nav { display: flex; align-items: center; gap: 32px; }
+    .sc-site .sc-nav a {
+      font-size: 13px; font-weight: 600; color: var(--sc-ink); position: relative; padding: 6px 0;
+    }
+    .sc-site .sc-nav a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+      background: var(--sc-red); transition: width .2s ease;
+    }
+    .sc-site .sc-nav a:hover { color: var(--sc-red); }
+    .sc-site .sc-nav a:hover::after { width: 100%; }
+    .sc-site .sc-header-cta { padding: 12px 20px; }
+    .sc-site .sc-menu-toggle {
+      display: none; width: 42px; height: 42px; border: 1px solid var(--sc-line);
+      background: transparent; cursor: pointer; align-items: center; justify-content: center;
+    }
+    .sc-site .sc-menu-toggle span {
+      display: block; width: 18px; height: 2px; background: var(--sc-ink); position: relative;
+    }
+    .sc-site .sc-menu-toggle span::before, .sc-site .sc-menu-toggle span::after {
+      content: ""; position: absolute; left: 0; width: 18px; height: 2px; background: var(--sc-ink);
+    }
+    .sc-site .sc-menu-toggle span::before { top: -6px; }
+    .sc-site .sc-menu-toggle span::after { top: 6px; }
+
+    /* ---------- Hero ---------- */
+    .sc-site .sc-hero {
+      display: grid; grid-template-columns: 1.08fr .92fr;
+      border-bottom: 1px solid var(--sc-line);
+    }
+    .sc-site .sc-hero-content {
+      padding: 76px clamp(32px, 5vw, 88px) 0 max(32px, calc((100vw - var(--sc-container)) / 2 + 32px));
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .sc-site .sc-hero-eyebrow { margin-bottom: 26px; }
+    .sc-site .sc-hero h1 {
+      font-size: clamp(40px, 4.5vw, 68px); font-weight: 800; line-height: 1.04;
+      letter-spacing: -.035em; color: var(--sc-ink); max-width: 12ch;
+    }
+    .sc-site .sc-hero h1 em { font-style: normal; color: var(--sc-red); }
+    .sc-site .sc-hero-lead {
+      margin-top: 28px; font-size: 17px; line-height: 1.7; color: var(--sc-charcoal);
+      max-width: 52ch;
+    }
+    .sc-site .sc-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 36px; }
+    .sc-site .sc-hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin-top: 64px; border-top: 1px solid var(--sc-line);
+    }
+    .sc-site .sc-stat { padding: 24px 20px 30px 0; }
+    .sc-site .sc-stat + .sc-stat { padding-left: 24px; border-left: 1px solid var(--sc-line); }
+    .sc-site .sc-stat-num {
+      font-size: 30px; font-weight: 800; letter-spacing: -.03em; color: var(--sc-ink); line-height: 1;
+    }
+    .sc-site .sc-stat-num span { color: var(--sc-red); }
+    .sc-site .sc-stat-label {
+      margin-top: 9px; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--sc-slate);
+    }
+    .sc-site .sc-hero-media { position: relative; min-height: 620px; background: var(--sc-ink); }
+    .sc-site .sc-hero-media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+    }
+    .sc-site .sc-hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(30,32,30,0) 45%, rgba(30,32,30,.62) 100%);
+    }
+    .sc-site .sc-hero-accent {
+      position: absolute; top: 0; left: 0; width: 8px; height: 100%;
+      background: var(--sc-red); z-index: 2;
+    }
+    .sc-site .sc-hero-card {
+      position: absolute; z-index: 3; left: -46px; bottom: 44px;
+      background: var(--sc-white); padding: 24px 28px; width: 290px;
+      border-left: 4px solid var(--sc-red);
+      box-shadow: 0 18px 48px rgba(30,32,30,.14);
+    }
+    .sc-site .sc-hero-card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .sc-site .sc-hero-card-mark { width: 22px; height: 22px; }
+    .sc-site .sc-hero-card-kicker {
+      font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sc-red);
+    }
+    .sc-site .sc-hero-card-title {
+      font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--sc-ink);
+    }
+    .sc-site .sc-hero-card-sub { margin-top: 6px; font-size: 12px; color: var(--sc-slate); }
+
+    /* ---------- Section shell ---------- */
+    .sc-site .sc-section { padding: 104px 0; }
+    .sc-site .sc-section-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 48px;
+      margin-bottom: 56px;
+    }
+    .sc-site .sc-section-head-left { max-width: 640px; }
+    .sc-site .sc-section h2 {
+      margin-top: 18px; font-size: clamp(30px, 3.1vw, 44px); font-weight: 800;
+      line-height: 1.14; letter-spacing: -.03em; color: var(--sc-ink);
+    }
+    .sc-site .sc-section-head-right { max-width: 360px; font-size: 15px; color: var(--sc-slate); }
+    .sc-site .sc-section-head-right .sc-link-arrow { margin-top: 18px; }
+
+    /* ---------- Three pillars / Services ---------- */
+    .sc-site .sc-pillars { background: var(--sc-white); }
+    .sc-site .sc-pillar-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      border: 1px solid var(--sc-line);
+    }
+    .sc-site .sc-pillar {
+      padding: 40px 34px 36px; background: var(--sc-white);
+      border-top: 3px solid var(--sc-red);
+      display: flex; flex-direction: column;
+      transition: background .25s ease;
+    }
+    .sc-site .sc-pillar + .sc-pillar { border-left: 1px solid var(--sc-line); }
+    .sc-site .sc-pillar:hover { background: var(--sc-mist); }
+    .sc-site .sc-pillar-top {
+      display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 30px;
+    }
+    .sc-site .sc-pillar-num {
+      font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--sc-red);
+    }
+    .sc-site .sc-pillar-icon { width: 34px; height: 34px; color: var(--sc-ink); }
+    .sc-site .sc-pillar h3 {
+      font-size: 23px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; color: var(--sc-ink);
+      margin-bottom: 14px;
+    }
+    .sc-site .sc-pillar-desc { font-size: 14.5px; line-height: 1.7; color: var(--sc-charcoal); }
+    .sc-site .sc-pillar-list { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--sc-line); }
+    .sc-site .sc-pillar-list li {
+      display: flex; align-items: center; gap: 11px;
+      font-size: 13px; font-weight: 500; color: var(--sc-ink); padding: 7px 0;
+    }
+    .sc-site .sc-pillar-list li::before {
+      content: ""; width: 5px; height: 5px; background: var(--sc-red); flex: none;
+    }
+    .sc-site .sc-pillar .sc-link-arrow { margin-top: auto; padding-top: 28px; }
+
+    /* ---------- Why us (dark) ---------- */
+    .sc-site .sc-why { background: var(--sc-ink); color: #E8E8E6; }
+    .sc-site .sc-why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 84px; align-items: start; }
+    .sc-site .sc-why h2 { color: var(--sc-white); }
+    .sc-site .sc-why p.intro {
+      margin-top: 26px; font-size: 16px; line-height: 1.8; color: #B9BBBA; max-width: 48ch;
+    }
+    .sc-site .sc-why-mark { margin-top: 40px; width: 46px; height: 46px; }
+    .sc-site .sc-why-list { border-top: 1px solid rgba(255,255,255,.18); }
+    .sc-site .sc-why-item {
+      display: grid; grid-template-columns: 52px 1fr; gap: 16px;
+      padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.18);
+    }
+    .sc-site .sc-why-item-num {
+      font-size: 14px; font-weight: 800; color: var(--sc-red); letter-spacing: .04em; padding-top: 3px;
+    }
+    .sc-site .sc-why-item h3 {
+      font-size: 18px; font-weight: 700; color: var(--sc-white); margin-bottom: 8px;
+    }
+    .sc-site .sc-why-item p { font-size: 14px; line-height: 1.7; color: #B9BBBA; }
+
+    /* ---------- Footprint / Locations ---------- */
+    .sc-site .sc-footprint { background: var(--sc-mist); }
+    .sc-site .sc-footprint-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: center; }
+    .sc-site .sc-footprint p.copy { margin-top: 24px; font-size: 15px; line-height: 1.8; color: var(--sc-charcoal); max-width: 42ch; }
+    .sc-site .sc-footprint .sc-link-arrow { margin-top: 28px; }
+    .sc-site .sc-location-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      background: var(--sc-line); border: 1px solid var(--sc-line);
+    }
+    .sc-site .sc-location {
+      background: var(--sc-white); padding: 24px 24px 26px;
+      display: flex; flex-direction: column; gap: 6px;
+      transition: background .2s ease;
+    }
+    .sc-site .sc-location:hover { background: #FBFBF9; }
+    .sc-site .sc-location:first-child { grid-column: 1 / -1; background: var(--sc-white); }
+    .sc-site .sc-location-city {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-red);
+    }
+    .sc-site .sc-location-city::before { content: ""; width: 7px; height: 7px; background: var(--sc-red); }
+    .sc-site .sc-location-name { font-size: 16px; font-weight: 700; color: var(--sc-ink); line-height: 1.35; }
+    .sc-site .sc-location-note { font-size: 12px; color: var(--sc-slate); }
+
+    /* ---------- Insights ---------- */
+    .sc-site .sc-insights { background: var(--sc-white); }
+    .sc-site .sc-insight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .sc-site .sc-insight-card { display: flex; flex-direction: column; }
+    .sc-site .sc-insight-media {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sc-ink);
+    }
+    .sc-site .sc-insight-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .sc-site .sc-insight-card:hover .sc-insight-media img { transform: scale(1.04); }
+    .sc-site .sc-insight-type {
+      position: absolute; top: 0; left: 0; z-index: 2;
+      background: var(--sc-red); color: var(--sc-white);
+      padding: 8px 14px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .sc-site .sc-insight-body { padding-top: 22px; }
+    .sc-site .sc-insight-meta {
+      font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sc-slate);
+    }
+    .sc-site .sc-insight-card h3 {
+      margin-top: 10px; font-size: 19px; font-weight: 700; line-height: 1.35;
+      letter-spacing: -.015em; color: var(--sc-ink);
+    }
+    .sc-site .sc-insight-card .sc-link-arrow { margin-top: 16px; }
+
+    /* ---------- CTA band ---------- */
+    .sc-site .sc-cta { background: var(--sc-red); color: var(--sc-white); padding: 76px 0; }
+    .sc-site .sc-cta-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 48px;
+    }
+    .sc-site .sc-cta-kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(255,255,255,.82); display: flex; align-items: center; gap: 10px;
+    }
+    .sc-site .sc-cta-kicker::before { content: ""; width: 8px; height: 8px; background: var(--sc-white); }
+    .sc-site .sc-cta h2 {
+      margin-top: 16px; font-size: clamp(28px, 3vw, 42px); font-weight: 800;
+      line-height: 1.15; letter-spacing: -.03em; color: var(--sc-white); max-width: 18ch;
+    }
+    .sc-site .sc-cta p { margin-top: 14px; font-size: 15px; color: rgba(255,255,255,.88); max-width: 52ch; }
+    .sc-site .sc-cta-actions { display: flex; flex-direction: column; gap: 12px; flex: none; }
+    .sc-site .sc-cta-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 26px; border: 1px solid rgba(255,255,255,.65);
+      font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--sc-white); transition: background .2s ease, color .2s ease;
+    }
+    .sc-site .sc-cta-outline:hover { background: var(--sc-white); color: var(--sc-red); }
+
+    /* ---------- Footer ---------- */
+    .sc-site .sc-footer { background: var(--sc-ink); color: #B9BBBA; padding: 72px 0 0; }
+    .sc-site .sc-footer-top {
+      display: grid; grid-template-columns: 1.35fr 2fr; gap: 72px; padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .sc-site .sc-footer-brand { display: flex; align-items: center; gap: 13px; }
+    .sc-site .sc-footer-brand .sc-brand-name { color: var(--sc-white); }
+    .sc-site .sc-footer-about { margin-top: 20px; font-size: 13.5px; line-height: 1.8; max-width: 36ch; }
+    .sc-site .sc-footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .sc-site .sc-footer-col h4 {
+      font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--sc-white); margin-bottom: 20px;
+    }
+    .sc-site .sc-footer-col li { margin-bottom: 11px; }
+    .sc-site .sc-footer-col a { font-size: 13px; color: #B9BBBA; transition: color .2s ease; }
+    .sc-site .sc-footer-col a:hover { color: var(--sc-white); }
+    .sc-site .sc-footer-bottom {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 24px 0; font-size: 11px; letter-spacing: .04em; color: #8C8E8E;
+    }
+    .sc-site .sc-footer-bottom-links { display: flex; gap: 24px; }
+    .sc-site .sc-footer-bottom a:hover { color: var(--sc-white); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .sc-site .sc-nav { gap: 20px; }
+      .sc-site .sc-hero { grid-template-columns: 1fr; }
+      .sc-site .sc-hero-content {
+        padding: 64px 32px 0;
+      }
+      .sc-site .sc-hero h1 { max-width: 16ch; }
+      .sc-site .sc-hero-media { min-height: 440px; }
+      .sc-site .sc-hero-card { left: 32px; bottom: 32px; }
+      .sc-site .sc-why-grid, .sc-site .sc-footprint-grid { gap: 48px; }
+      .sc-site .sc-footer-top { grid-template-columns: 1fr; gap: 44px; }
+    }
+    @media (max-width: 860px) {
+      .sc-site .sc-nav, .sc-site .sc-header-cta { display: none; }
+      .sc-site .sc-menu-toggle { display: inline-flex; }
+      .sc-site .sc-header.is-open .sc-nav {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+        position: absolute; top: 100%; left: 0; right: 0; background: var(--sc-white);
+        border-bottom: 1px solid var(--sc-line); padding: 12px 32px 24px;
+      }
+      .sc-site .sc-header.is-open .sc-nav a { width: 100%; padding: 14px 0; border-bottom: 1px solid var(--sc-line); }
+      .sc-site .sc-header.is-open .sc-header-cta { display: inline-flex; margin-top: 18px; }
+      .sc-site .sc-pillar-grid, .sc-site .sc-insight-grid { grid-template-columns: 1fr; }
+      .sc-site .sc-pillar + .sc-pillar { border-left: none; border-top: 1px solid var(--sc-line); }
+      .sc-site .sc-why-grid, .sc-site .sc-footprint-grid { grid-template-columns: 1fr; }
+      .sc-site .sc-section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .sc-site .sc-cta-inner { flex-direction: column; align-items: flex-start; }
+      .sc-site .sc-footer-cols { grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }
+      .sc-site .sc-utility-right { display: none; }
+    }
+    @media (max-width: 560px) {
+      .sc-site .sc-wrap { padding: 0 20px; }
+      .sc-site .sc-section { padding: 72px 0; }
+      .sc-site .sc-hero-content { padding: 52px 20px 0; }
+      .sc-site .sc-hero-stats { grid-template-columns: 1fr; margin-top: 48px; }
+      .sc-site .sc-stat { padding: 18px 0; }
+      .sc-site .sc-stat + .sc-stat { padding-left: 0; border-left: none; border-top: 1px solid var(--sc-line); }
+      .sc-site .sc-hero-media { min-height: 360px; }
+      .sc-site .sc-hero-card { left: 20px; right: 20px; bottom: 20px; width: auto; }
+      .sc-site .sc-location-grid { grid-template-columns: 1fr; }
+      .sc-site .sc-footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body style="margin:0;">
+<div class="sc-site">
+
+  <!-- HUBSPOT MODULE: Utility Bar (optional — can be deleted or moved to global header) -->
+  <div class="sc-utility">
+    <div class="sc-wrap sc-utility-inner">
+      <div class="sc-utility-left">
+        <span class="sc-utility-dot"></span>
+        <span>The Swiss–China Gateway &nbsp;·&nbsp; Non-profit since 2000</span>
+      </div>
+      <div class="sc-utility-right">
+        <span>Shanghai &nbsp;·&nbsp; Tianjin &nbsp;·&nbsp; Changzhou</span>
+        <a href="#sc-contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HUBSPOT MODULE: Navigation (replace .sc-nav with a HubSpot Navigation Module when building the page) -->
+  <header class="sc-header" id="sc-header">
+    <div class="sc-wrap sc-header-inner">
+      <a class="sc-brand" href="#sc-top" aria-label="Swiss Centers China Home">
+        <!-- Swiss cross mark recreated from the official logo -->
+        <svg class="sc-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#DF1E26"/>
+          <path d="M16.5 8h7v8.5H32v7h-8.5V32h-7v-8.5H8v-7h8.5V8z" fill="#FFFFFF"/>
+          <rect x="18.5" y="29.5" width="3" height="3" fill="#FFFFFF"/>
+          <rect x="21.5" y="32.5" width="3" height="3" fill="#FFFFFF"/>
+        </svg>
+        <span class="sc-brand-text">
+          <span class="sc-brand-name">SWISS CENTERS</span>
+          <span class="sc-brand-tag">The Swiss–China Gateway</span>
+        </span>
+      </a>
+
+      <nav class="sc-nav" aria-label="Main navigation">
+        <a href="#sc-services">Services</a>
+        <a href="#sc-why">About Us</a>
+        <a href="#sc-locations">Locations</a>
+        <a href="#sc-insights">Insights</a>
+        <a href="#sc-contact">Contact</a>
+      </nav>
+
+      <a class="sc-btn sc-btn-primary sc-header-cta" href="#sc-contact">Start a Conversation</a>
+      <button class="sc-menu-toggle" id="sc-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HUBSPOT MODULE: Hero -->
+  <section class="sc-hero" id="sc-top">
+    <div class="sc-hero-content">
+      <div>
+        <div class="sc-eyebrow sc-hero-eyebrow">Swiss Centers China &nbsp;/&nbsp; Est. 2000</div>
+        <h1>Your Swiss bridge to <em>China.</em></h1>
+        <p class="sc-hero-lead">
+          A non-profit, Sino-Swiss partnership helping Swiss SMEs enter, operate and grow in China —
+          with local presence, trusted operations and end-to-end trade support on the ground.
+        </p>
+        <div class="sc-hero-actions">
+          <a class="sc-btn sc-btn-primary" href="#sc-services">Explore Our Services</a>
+          <a class="sc-link-arrow" href="#sc-contact">
+            Talk to an Expert
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 10h13M11 5l5 5-5 5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="sc-hero-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-num">25<span>+</span></div>
+          <div class="sc-stat-label">Years in China</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-num">05</div>
+          <div class="sc-stat-label">Centers nationwide</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-num">01</div>
+          <div class="sc-stat-label">Gateway to Asia</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-hero-media">
+      <!-- HUBSPOT NOTE: Upload to File Manager and replace src with the HubSpot CDN URL -->
+      <img src="assets/hero-tianjin.jpg" alt="China cityscape at dusk, representing Swiss Centers' on-the-ground presence" />
+      <div class="sc-hero-accent"></div>
+      <div class="sc-hero-card">
+        <div class="sc-hero-card-top">
+          <svg class="sc-hero-card-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" fill="#DF1E26"/>
+            <path d="M16.5 8h7v8.5H32v7h-8.5V32h-7v-8.5H8v-7h8.5V8z" fill="#FFFFFF"/>
+          </svg>
+          <span class="sc-hero-card-kicker">Who we are</span>
+        </div>
+        <div class="sc-hero-card-title">Asia's largest cluster of Swiss companies</div>
+        <div class="sc-hero-card-sub">Non-profit · Public–private partnership</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBSPOT MODULE: Three Core Business Lines (the three services highlighted by the client) -->
+  <section class="sc-section sc-pillars" id="sc-services">
+    <div class="sc-wrap">
+      <div class="sc-section-head">
+        <div class="sc-section-head-left">
+          <div class="sc-eyebrow">Our Expertise &nbsp;/&nbsp; 01</div>
+          <h2>Three pillars for doing business in China.</h2>
+        </div>
+        <div class="sc-section-head-right">
+          From your first step into the market to daily operations and cross-border trade,
+          we deliver practical, tailor-made solutions through one trusted gateway.
+          <div><a class="sc-link-arrow" href="https://swisscenters.org/services/">
+            View All Services
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a></div>
+        </div>
+      </div>
+
+      <div class="sc-pillar-grid">
+        <!-- Pillar 01: China Market Entry -->
+        <article class="sc-pillar">
+          <div class="sc-pillar-top">
+            <span class="sc-pillar-num">01</span>
+            <svg class="sc-pillar-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 31h26M9 31V11l9-6 9 6v20M14 31v-8h8v8M14 15h3M19 15h3M14 20h3M19 20h3"/>
+            </svg>
+          </div>
+          <h3>China Market Entry</h3>
+          <p class="sc-pillar-desc">
+            Establish your presence with confidence. We turn market entry into a clear,
+            step-by-step path — from first assessment to a fully operating subsidiary.
+          </p>
+          <ul class="sc-pillar-list">
+            <li>Setup strategy &amp; market assessment</li>
+            <li>Virtual, instant office &amp; showroom</li>
+            <li>Human resources &amp; key hiring</li>
+            <li>Government relations &amp; FTA access</li>
+          </ul>
+          <a class="sc-link-arrow" href="https://swisscenters.org/services/presence-facilitation/">
+            Explore Market Entry
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a>
+        </article>
+
+        <!-- Pillar 02: Customer Service & Operations -->
+        <article class="sc-pillar">
+          <div class="sc-pillar-top">
+            <span class="sc-pillar-num">02</span>
+            <svg class="sc-pillar-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="18" cy="12" r="5"/>
+              <path d="M7 31v-3a8 8 0 0 1 8-8h6a8 8 0 0 1 8 8v3M4 13v7a3 3 0 0 0 3 3h2M32 13v7a3 3 0 0 1-3 3h-2"/>
+            </svg>
+          </div>
+          <h3>Customer Service &amp; Operations</h3>
+          <p class="sc-pillar-desc">
+            Keep your China entity running to Swiss standards. Dedicated local teams and
+            business-center support handle the day-to-day so you can focus on growth.
+          </p>
+          <ul class="sc-pillar-list">
+            <li>Dedicated local staff &amp; shared services</li>
+            <li>Business center &amp; administration</li>
+            <li>Customer care &amp; after-sales support</li>
+            <li>Training &amp; executive visit coordination</li>
+          </ul>
+          <a class="sc-link-arrow" href="https://swisscenters.org/services/operational-support/">
+            Explore Operations
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a>
+        </article>
+
+        <!-- Pillar 03: Trade Compliance & Logistics -->
+        <article class="sc-pillar">
+          <div class="sc-pillar-top">
+            <span class="sc-pillar-num">03</span>
+            <svg class="sc-pillar-icon" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 10h17v15H4zM21 15h6l5 5v5h-11z"/>
+              <circle cx="10" cy="27" r="3"/><circle cx="27" cy="27" r="3"/>
+              <path d="M8 14h9M8 18h6"/>
+            </svg>
+          </div>
+          <h3>Trade Compliance &amp; Logistics</h3>
+          <p class="sc-pillar-desc">
+            Move goods and documents smoothly across borders. Accredited partners and
+            bonded facilities keep your supply chain compliant, reliable and cost-efficient.
+          </p>
+          <ul class="sc-pillar-list">
+            <li>Customs clearance &amp; import/export</li>
+            <li>Bonded warehousing &amp; distribution</li>
+            <li>Spare-parts management</li>
+            <li>Trade documentation &amp; compliance</li>
+          </ul>
+          <a class="sc-link-arrow" href="https://swisscenters.org/services/trade-solution/">
+            Explore Trade &amp; Logistics
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBSPOT MODULE: Why Swiss Centers (dark editorial band) -->
+  <section class="sc-section sc-why" id="sc-why">
+    <div class="sc-wrap sc-why-grid">
+      <div>
+        <div class="sc-eyebrow">Why Swiss Centers &nbsp;/&nbsp; 02</div>
+        <h2>A non-profit gateway with commercial-grade execution.</h2>
+        <p class="intro">
+          Founded in 2000, Swiss Centers China combines the neutrality of a public–private
+          partnership with an accredited network of local specialists — reducing the time,
+          cost and risk of doing business in China for Swiss SMEs.
+        </p>
+        <svg class="sc-why-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#DF1E26"/>
+          <path d="M16.5 8h7v8.5H32v7h-8.5V32h-7v-8.5H8v-7h8.5V8z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="sc-why-list">
+        <div class="sc-why-item">
+          <div class="sc-why-item-num">01</div>
+          <div>
+            <h3>On the ground since 2000</h3>
+            <p>Five established facilities across Shanghai, Tianjin and Changzhou, close to the markets and authorities that matter.</p>
+          </div>
+        </div>
+        <div class="sc-why-item">
+          <div class="sc-why-item-num">02</div>
+          <div>
+            <h3>Vetted partner ecosystem</h3>
+            <p>Accredited, legally registered local providers in legal, tax, HR and logistics — integrated into one accountable solution.</p>
+          </div>
+        </div>
+        <div class="sc-why-item">
+          <div class="sc-why-item-num">03</div>
+          <div>
+            <h3>Built for SMEs</h3>
+            <p>Shared infrastructure and tailor-made packages lower setup investment while giving smaller companies a stronger local footprint.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBSPOT MODULE: Locations / Footprint -->
+  <section class="sc-section sc-footprint" id="sc-locations">
+    <div class="sc-wrap sc-footprint-grid">
+      <div>
+        <div class="sc-eyebrow">Our Footprint &nbsp;/&nbsp; 03</div>
+        <h2>Five centers. One connected network.</h2>
+        <p class="copy">
+          From the Hongqiao CBD to the Yangtze River Delta and northern China,
+          our facilities give Swiss companies a ready-made base across the country's
+          key business hubs.
+        </p>
+        <a class="sc-link-arrow" href="https://swisscenters.org/about/about-us/our-facilities/">
+          See All Locations
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+        </a>
+      </div>
+
+      <div class="sc-location-grid">
+        <div class="sc-location">
+          <div class="sc-location-city">Shanghai</div>
+          <div class="sc-location-name">Swiss Center Shanghai — Hongqiao CBD</div>
+          <div class="sc-location-note">Gateway to the national exhibition &amp; transportation hub</div>
+        </div>
+        <div class="sc-location">
+          <div class="sc-location-city">Shanghai</div>
+          <div class="sc-location-name">Pilot Free Trade Zone</div>
+          <div class="sc-location-note">Machinery, showroom &amp; trade services</div>
+        </div>
+        <div class="sc-location">
+          <div class="sc-location-city">Shanghai</div>
+          <div class="sc-location-name">Xinzhuang Industrial Park</div>
+          <div class="sc-location-note">Workshop &amp; operational space</div>
+        </div>
+        <div class="sc-location">
+          <div class="sc-location-city">Tianjin</div>
+          <div class="sc-location-name">Dongli Economic &amp; Technological Park</div>
+          <div class="sc-location-note">Northern China manufacturing base</div>
+        </div>
+        <div class="sc-location">
+          <div class="sc-location-city">Changzhou</div>
+          <div class="sc-location-name">National High-Tech District</div>
+          <div class="sc-location-note">Yangtze River Delta industrial hub</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBSPOT MODULE: Insights / Latest News (replace with a HubSpot Blog Listing module when live) -->
+  <section class="sc-section sc-insights" id="sc-insights">
+    <div class="sc-wrap">
+      <div class="sc-section-head">
+        <div class="sc-section-head-left">
+          <div class="sc-eyebrow">Insights &nbsp;/&nbsp; 04</div>
+          <h2>From the Swiss–China frontier.</h2>
+        </div>
+        <div class="sc-section-head-right">
+          Research, events and updates for Swiss businesses navigating the Chinese market.
+          <div><a class="sc-link-arrow" href="https://swisscenters.org/category/latestnews/">
+            All News &amp; Insights
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+          </a></div>
+        </div>
+      </div>
+
+      <div class="sc-insight-grid">
+        <article class="sc-insight-card">
+          <div class="sc-insight-media">
+            <span class="sc-insight-type">Publication</span>
+            <img src="assets/shanghai-skyline.jpg" alt="Shanghai skyline" />
+          </div>
+          <div class="sc-insight-body">
+            <div class="sc-insight-meta">Research &nbsp;·&nbsp; 2025</div>
+            <h3>The Swiss Business in China Survey 2025</h3>
+            <a class="sc-link-arrow" href="https://www.swisscenters.org/The%20Swiss%20Business%20in%20China%20Survey%202025.pdf">
+              Read the Survey
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="sc-insight-card">
+          <div class="sc-insight-media">
+            <span class="sc-insight-type">Event</span>
+            <img src="assets/fta-roundtable.jpg" alt="9th Sino-Swiss Free Trade Agreement Roundtable attendees" />
+          </div>
+          <div class="sc-insight-body">
+            <div class="sc-insight-meta">Trade Policy &nbsp;·&nbsp; 2026</div>
+            <h3>SSFTA 2026 Roundtable: advancing Sino-Swiss trade</h3>
+            <a class="sc-link-arrow" href="https://swisscenters.org/category/events/">
+              Read More
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="sc-insight-card">
+          <div class="sc-insight-media" style="background:#1E201E;display:flex;align-items:center;justify-content:center;">
+            <span class="sc-insight-type">Newsletter</span>
+            <svg viewBox="0 0 40 40" width="66" height="66" aria-hidden="true">
+              <rect width="40" height="40" fill="#DF1E26"/>
+              <path d="M16.5 8h7v8.5H32v7h-8.5V32h-7v-8.5H8v-7h8.5V8z" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="sc-insight-body">
+            <div class="sc-insight-meta">Seasonal Greetings &nbsp;·&nbsp; Winter 2026</div>
+            <h3>Swiss Centers Winter Newsletter 2026</h3>
+            <a class="sc-link-arrow" href="https://swisscenters.org/seasonal-greetings-swiss-centers-winter-newsletter-2026/">
+              Read the Newsletter
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBSPOT MODULE: Contact CTA Band -->
+  <section class="sc-cta" id="sc-contact">
+    <div class="sc-wrap sc-cta-inner">
+      <div>
+        <div class="sc-cta-kicker">Let's Talk &nbsp;/&nbsp; Start Here</div>
+        <h2>Ready to make your move in China?</h2>
+        <p>Tell us about your plans. Our team will help you build a practical path into the Chinese market.</p>
+      </div>
+      <!-- HUBSPOT NOTE: Replace the primary button with a HubSpot CTA or inline Form trigger -->
+      <div class="sc-cta-actions">
+        <a class="sc-btn sc-btn-light" href="https://swisscenters.org/contact-us/">Contact Our Team</a>
+        <a class="sc-cta-outline" href="https://swisscenters.org/wp-content/uploads/2026/02/Brochure-page-by-page.pdf">Download Brochure</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUBSPOT MODULE: Footer (replace bottom links with HubSpot navigation / global footer) -->
+  <footer class="sc-footer">
+    <div class="sc-wrap">
+      <div class="sc-footer-top">
+        <div>
+          <a class="sc-footer-brand" href="#sc-top" aria-label="Swiss Centers China Home">
+            <svg class="sc-brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" fill="#DF1E26"/>
+              <path d="M16.5 8h7v8.5H32v7h-8.5V32h-7v-8.5H8v-7h8.5V8z" fill="#FFFFFF"/>
+              <rect x="18.5" y="29.5" width="3" height="3" fill="#FFFFFF"/>
+              <rect x="21.5" y="32.5" width="3" height="3" fill="#FFFFFF"/>
+            </svg>
+            <span class="sc-brand-text">
+              <span class="sc-brand-name">SWISS CENTERS</span>
+              <span class="sc-brand-tag">The Swiss–China Gateway</span>
+            </span>
+          </a>
+          <p class="sc-footer-about">
+            A non-profit, Sino-Swiss public–private partnership serving the Swiss economy
+            in China and Asia since 2000.
+          </p>
+        </div>
+
+        <div class="sc-footer-cols">
+          <div class="sc-footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#sc-services">China Market Entry</a></li>
+              <li><a href="#sc-services">Customer Service &amp; Operations</a></li>
+              <li><a href="#sc-services">Trade Compliance &amp; Logistics</a></li>
+              <li><a href="https://swisscenters.org/services/">All Services</a></li>
+            </ul>
+          </div>
+          <div class="sc-footer-col">
+            <h4>About</h4>
+            <ul>
+              <li><a href="https://swisscenters.org/about/about-us/">About Us</a></li>
+              <li><a href="#sc-locations">Our Facilities</a></li>
+              <li><a href="https://swisscenters.org/about/success-story-in-china/">Success Stories</a></li>
+              <li><a href="https://swisscenters.org/about/job/">Careers</a></li>
+            </ul>
+          </div>
+          <div class="sc-footer-col">
+            <h4>Network</h4>
+            <ul>
+              <li><a href="https://swisscenters.org/network/members/">Members</a></li>
+              <li><a href="https://swisscenters.org/network/partners/">Partners</a></li>
+              <li><a href="https://swisscenters.org/network/patrons/">Patrons</a></li>
+              <li><a href="https://swisscenters.org/category/latestnews/">Latest News</a></li>
+            </ul>
+          </div>
+          <div class="sc-footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="https://swisscenters.org/contact-us/">Get in Touch</a></li>
+              <li><a href="#sc-locations">Shanghai</a></li>
+              <li><a href="#sc-locations">Tianjin</a></li>
+              <li><a href="#sc-locations">Changzhou</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-footer-bottom">
+        <span>© 2026 Swiss Centers China. All rights reserved.</span>
+        <div class="sc-footer-bottom-links">
+          <a href="https://swisscenters.org/">Privacy Policy</a>
+          <a href="https://swisscenters.org/">Terms of Use</a>
+          <a href="https://www.linkedin.com/company/swisscenters/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Scoped mobile menu toggle — remove when using HubSpot's native navigation module.
+  (function () {
+    var header = document.getElementById('sc-header');
+    var toggle = document.getElementById('sc-menu-toggle');
+    if (!header || !toggle) return;
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    header.querySelectorAll('.sc-nav a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        header.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+</body>
+</html>
